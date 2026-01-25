@@ -2,11 +2,6 @@ import Link from "next/link";
 import Image from "next/image";
 import BitcoinHoldersTable from '@/components/BitcoinHoldersTable';
 import CountriesTable from '@/components/CountriesTable';
-import { Metadata } from "next";
-
-export const metadata: Metadata = {
-  title: 'Home - Mahaar',
-};
 
 export default function Home() {
   return (

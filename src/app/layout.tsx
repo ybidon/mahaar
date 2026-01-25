@@ -10,9 +10,17 @@ import { Analytics } from '@vercel/analytics/react';
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "MAHAAR Treasury Solutions",
+  title: {
+    default: "Mahar Solutions",
+    template: "%s | Mahar Solutions"
+  },
   description: "Strategic Bitcoin solutions for forward-thinking enterprises",
   metadataBase: new URL('https://mahaarsolutions.com'),
+  openGraph: {
+    siteName: "Mahar Solutions",
+    title: "Mahar Solutions",
+    description: "Strategic Bitcoin solutions for forward-thinking enterprises",
+  },
   icons: {
     icon: [
       { url: '/pearl.svg', type: 'image/svg+xml' },
