@@ -10,14 +10,11 @@ interface ResearchCardProps {
 }
 
 export default function ResearchCard({ title, description, publishDate, pdfPath }: ResearchCardProps) {
-  const [showModal, setShowModal] = useState(false);
-  const [email, setEmail] = useState("");
+  const [isDownloading, setIsDownloading] = useState(false);
   const [error, setError] = useState("");
-  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleDownload = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
+  const handleDownload = async () => {
+    setIsDownloading(true);
     setError("");
 
     try {
@@ -26,7 +23,7 @@ export default function ResearchCard({ title, description, publishDate, pdfPath 
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ email, pdfPath }),
+        body: JSON.stringify({ pdfPath }),
       });
 
       if (!response.ok) {
@@ -42,11 +39,10 @@ export default function ResearchCard({ title, description, publishDate, pdfPath 
       a.click();
       window.URL.revokeObjectURL(url);
       document.body.removeChild(a);
-      setShowModal(false);
     } catch (err) {
       setError("Failed to download the research paper. Please try again.");
     } finally {
-      setIsSubmitting(false);
+      setIsDownloading(false);
     }
   };
 
@@ -65,57 +61,17 @@ export default function ResearchCard({ title, description, publishDate, pdfPath 
         <div className="flex justify-between items-center">
           <span className="text-sm text-gray-500">Published: {publishDate}</span>
           <button
-            onClick={() => setShowModal(true)}
-            className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-[#0a0b1e]/90 hover:bg-[#0a0b1e]"
+            onClick={handleDownload}
+            disabled={isDownloading}
+            className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-[#0a0b1e]/90 hover:bg-[#0a0b1e] disabled:opacity-50"
           >
-            Download PDF
+            {isDownloading ? 'Downloading...' : 'Download PDF'}
           </button>
         </div>
+        {error && (
+          <p className="text-red-500 text-sm mt-2">{error}</p>
+        )}
       </div>
-
-      {/* Modal */}
-      {showModal && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-          <div className="bg-white rounded-lg p-8 max-w-md w-full mx-4">
-            <h2 className="text-2xl font-bold mb-4">Download Research Paper</h2>
-            <p className="text-gray-600 mb-6">Please enter your email address to download the whitepaper.</p>
-            
-            <form onSubmit={handleDownload}>
-              <div className="mb-4">
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Enter your email"
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0f1240] focus:border-transparent"
-                  required
-                />
-              </div>
-              
-              {error && (
-                <p className="text-red-500 text-sm mb-4">{error}</p>
-              )}
-
-              <div className="flex justify-end space-x-4">
-                <button
-                  type="button"
-                  onClick={() => setShowModal(false)}
-                  className="px-4 py-2 text-gray-600 hover:text-gray-800"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="px-4 py-2 bg-[#0a0b1e]/90 text-white rounded-lg hover:bg-[#0a0b1e] disabled:opacity-50"
-                >
-                  {isSubmitting ? 'Processing...' : 'Download'}
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
     </>
   );
 } 

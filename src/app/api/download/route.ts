@@ -5,12 +5,7 @@ import nodemailer from 'nodemailer';
 
 export async function POST(request: Request) {
   try {
-    const { email, pdfPath } = await request.json();
-
-    // Validate email
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      return NextResponse.json({ error: 'Invalid email' }, { status: 400 });
-    }
+    const { pdfPath } = await request.json();
 
     // Validate pdfPath
     if (!pdfPath || !pdfPath.startsWith('/')) {
@@ -28,7 +23,7 @@ export async function POST(request: Request) {
     // Read the file
     const fileBuffer = fs.readFileSync(absolutePath);
 
-    // Send email notification
+    // Send email notification (no email required from user)
     try {
       const transporter = nodemailer.createTransport({
         service: 'gmail',
@@ -41,22 +36,18 @@ export async function POST(request: Request) {
       await transporter.sendMail({
         from: process.env.EMAIL_USER,
         to: 'contact@mahaarsolutions.com',
-        subject: `New PDF Download Request from ${email}`,
+        subject: `New PDF Download: ${path.basename(pdfPath)}`,
         text: `
-Name: PDF Downloader
-Email: ${email}
-Company: PDF Download
+New PDF download request for: ${pdfPath}
 
-Message:
-New PDF download request for ${pdfPath} from: ${email}
+File: ${path.basename(pdfPath)}
+Downloaded at: ${new Date().toISOString()}
         `,
         html: `
-<h2>New PDF Download Request</h2>
-<p><strong>Name:</strong> PDF Downloader</p>
-<p><strong>Email:</strong> ${email}</p>
-<p><strong>Company:</strong> PDF Download</p>
-<p><strong>Message:</strong></p>
-<p>New PDF download request for ${pdfPath} from: ${email}</p>
+<h2>New PDF Download</h2>
+<p><strong>File:</strong> ${path.basename(pdfPath)}</p>
+<p><strong>Path:</strong> ${pdfPath}</p>
+<p><strong>Downloaded at:</strong> ${new Date().toLocaleString()}</p>
         `,
       });
     } catch (emailError) {
