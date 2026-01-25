@@ -19,7 +19,7 @@ export default function ResearchPage() {
             title="Bitcoin: A Peer-to-Peer Electronic Cash System"
             description="The original Bitcoin whitepaper by Satoshi Nakamoto, introducing the first decentralized digital currency and blockchain technology."
             publishDate="October 2008"
-            pdfPath="/bitcoin.pdf"
+            pdfPath="/bitcoin_whitepaper.pdf"
           />
           <ResearchCard 
             title="MicroStrategy - The American Pioneer"
