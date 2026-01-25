@@ -32,7 +32,7 @@ export default function Home() {
           <div className="max-w-7xl mx-auto px-4 w-full">
             <div className="text-center">
               <h1 className="text-3xl md:text-5xl font-bold mb-4 md:mb-6 text-white tracking-tight">
-                Leap Ahead — Secure Your Treasury with Bitcoin
+                Secure Your Treasury with Bitcoin
               </h1>
               <p className="text-lg md:text-2xl mb-6 md:mb-8 text-white/90">
                 Strategic Bitcoin solutions for forward-thinking enterprises
