@@ -27,7 +27,12 @@ export default function ResearchPage() {
             publishDate="April 2024"
             pdfPath="/MicroStrategy - The American Pioneer.pdf"
           />
-          {/* Add more research cards here */}
+          <ResearchCard 
+            title="Bitcoin Treasury Strategy Report"
+            description="A comprehensive guide to implementing Bitcoin treasury strategies for forward-thinking enterprises"
+            publishDate="2025"
+            pdfPath="/Bitcoin Treasury Strategy Report.pdf"
+          />
         </div>
       </div>
     </div>
