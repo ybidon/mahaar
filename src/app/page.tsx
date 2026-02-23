@@ -27,16 +27,16 @@ export default function Home() {
           <div className="max-w-7xl mx-auto px-4 w-full">
             <div className="text-center">
               <h1 className="text-3xl md:text-5xl font-bold mb-4 md:mb-6 text-white tracking-tight">
-                Secure Your Treasury with Bitcoin
+                Bitcoin Treasury Advisory for GCC Institutions
               </h1>
               <p className="text-lg md:text-2xl mb-6 md:mb-8 text-white/90">
-                Strategic Bitcoin solutions for forward-thinking enterprises
+                Strategic Bitcoin allocation advisory for sovereign wealth funds, family offices, and corporates.
               </p>
               <Link
                 href="/contact"
                 className="bg-white text-[#0f1240] px-6 md:px-8 py-3 md:py-4 rounded-lg font-semibold hover:bg-gray-50 transition-colors text-base md:text-lg"
               >
-                Get Started
+                Schedule a Consultation
               </Link>
             </div>
           </div>
@@ -46,24 +46,30 @@ export default function Home() {
       {/* Features Section */}
       <section className="py-12 md:py-20">
         <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-2xl md:text-3xl font-bold text-center mb-8 md:mb-12 !text-gray-900">Our Services</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+          <h2 className="text-2xl md:text-3xl font-bold text-center mb-8 md:mb-12 !text-gray-900">What We Do</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
             <div className="bg-white p-6 rounded-lg shadow-lg text-center">
-              <h3 className="text-lg md:text-xl font-semibold mb-3 md:mb-4 !text-gray-900">Strategy Development</h3>
+              <h3 className="text-lg md:text-xl font-semibold mb-3 md:mb-4 !text-gray-900">Treasury Strategy</h3>
               <p className="!text-gray-600">
-                Custom Bitcoin treasury strategies tailored to your business needs
+                A Bitcoin allocation framework designed around your treasury objectives, risk tolerance, and regulatory environment.
               </p>
             </div>
             <div className="bg-white p-6 rounded-lg shadow-lg text-center">
-              <h3 className="text-lg md:text-xl font-semibold mb-3 md:mb-4 !text-gray-900">Implementation</h3>
+              <h3 className="text-lg md:text-xl font-semibold mb-3 md:mb-4 !text-gray-900">Execution & Market Access</h3>
               <p className="!text-gray-600">
-                Seamless integration into a network of brokers, liquidity providers and OTC desks
+                Access to vetted brokers, OTC desks, and liquidity providers for efficient execution at institutional scale, with minimal market impact.
               </p>
             </div>
             <div className="bg-white p-6 rounded-lg shadow-lg text-center">
               <h3 className="text-lg md:text-xl font-semibold mb-3 md:mb-4 !text-gray-900">Risk Management</h3>
               <p className="!text-gray-600">
-                Comprehensive risk assessment and mitigation strategies
+                Tailored risk frameworks covering volatility exposure, portfolio correlation, drawdown scenarios, rebalancing triggers, and counterparty risk monitoring.
+              </p>
+            </div>
+            <div className="bg-white p-6 rounded-lg shadow-lg text-center">
+              <h3 className="text-lg md:text-xl font-semibold mb-3 md:mb-4 !text-gray-900">Custody Solutions</h3>
+              <p className="!text-gray-600">
+                Guidance through the custody landscape to evaluate and select secure storage solutions.
               </p>
             </div>
           </div>
